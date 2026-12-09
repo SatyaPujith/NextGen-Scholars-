@@ -73,7 +73,7 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#fdfcf8] border border-dashed border-[#123B70]/40 rounded-xl p-10 text-center"
+        className="bg-white border border-[#E9E4DA] rounded-xl p-10 text-center"
       >
         <div className="w-14 h-14 rounded-full bg-[#123B70] text-white flex items-center justify-center mx-auto mb-6">
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -102,7 +102,7 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-[#fdfcf8] border border-stone-200 border-dashed rounded-xl p-6 sm:p-10">
+    <form onSubmit={handleSubmit} className="bg-white border border-[#E9E4DA] rounded-xl p-6 sm:p-10 shadow-[0_20px_50px_-30px_rgba(18,59,112,0.15)]">
       <AnimatePresence mode="wait">
         <motion.div
           key={variant}
