@@ -21,14 +21,21 @@ const PageHero = ({ label, title, description, children }: PageHeroProps) => {
         }}
       />
       <div className="relative max-w-7xl mx-auto">
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-[#123B70] mb-6"
+          className="flex items-center gap-3 mb-6"
         >
-          {label}
-        </motion.p>
+          <img
+            src="/images/nextgen-logo.png"
+            alt="NextGen Scholars Academy"
+            className="w-8 h-8 rounded-full object-contain bg-white shadow-sm"
+          />
+          <p className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-[#123B70]">
+            {label}
+          </p>
+        </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}

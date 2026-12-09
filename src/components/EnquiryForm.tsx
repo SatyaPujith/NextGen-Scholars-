@@ -4,9 +4,13 @@ import { company, programs } from '../data/site';
 
 /**
  * Enquiry form (college / student variants).
- * Currently records the enquiry client-side and shows a success state.
- * Wire `onSubmit` to your leads API / email service when the backend is ready.
+ * Submits silently to Formspree in the background — visitors stay on the
+ * page and see only our own success/error states. Every enquiry is emailed
+ * to info@nextgen-scholars.in and stored in the Formspree dashboard.
+ * Configure the endpoint via VITE_FORMSPREE_FORM_ID in .env
  */
+
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_FORM_ID as string | undefined;
 
 interface EnquiryFormProps {
   variant: 'college' | 'student';
@@ -20,6 +24,8 @@ const labelClass = 'block text-[10px] font-mono tracking-widest uppercase text-s
 
 const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState<Record<string, string>>({
     program: defaultProgram ?? '',
   });
@@ -27,11 +33,39 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
   const set = (key: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: POST to leads API / email service when backend is available
-    console.log('Enquiry submitted:', { variant, ...form });
-    setSubmitted(true);
+    setError(null);
+
+    const payload = {
+      enquiry_type: variant === 'college' ? 'College Partnership' : 'Student Program',
+      ...form,
+    };
+
+    // No endpoint configured (local dev) — record and succeed silently
+    if (!FORMSPREE_ID) {
+      console.warn('VITE_FORMSPREE_FORM_ID not set; enquiry logged only:', payload);
+      setSubmitted(true);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError('Something went wrong while sending your enquiry. Please try again, or reach us on WhatsApp.');
+      }
+    } catch {
+      setError('Could not send your enquiry. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -176,12 +210,30 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
         </motion.div>
       </AnimatePresence>
 
+      {/* Honeypot — invisible to humans, catches spam bots */}
+      <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+      {error && (
+        <motion.p
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-6 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3"
+        >
+          {error}
+        </motion.p>
+      )}
+
       <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
         <button
           type="submit"
-          className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3.5 text-[11px] font-bold tracking-widest uppercase font-mono text-[#F2F6FC] bg-[#123B70] rounded-full hover:bg-[#0f3159] transition-all duration-300"
+          disabled={submitting}
+          className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3.5 text-[11px] font-bold tracking-widest uppercase font-mono text-[#F2F6FC] bg-[#123B70] rounded-full hover:bg-[#0f3159] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {variant === 'college' ? 'Request a Training Proposal →' : 'Submit Enquiry →'}
+          {submitting
+            ? 'Sending…'
+            : variant === 'college'
+              ? 'Request a Training Proposal →'
+              : 'Submit Enquiry →'}
         </button>
         <p className="text-[11px] text-stone-400 text-center sm:text-left">
           Enquiries go to {company.email} · we respond within one working day.
