@@ -24,7 +24,7 @@ const PartnerMarquee = () => {
               src={college.logo}
               alt={college.fullName}
               title={college.fullName}
-              className="h-10 sm:h-12 w-auto max-w-[150px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 flex-shrink-0"
+              className="h-10 sm:h-12 w-auto max-w-[150px] object-contain flex-shrink-0"
               loading="lazy"
             />
           ))}
