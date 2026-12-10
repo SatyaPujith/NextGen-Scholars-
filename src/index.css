@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 36 33% 96%;
+    --background: 210 40% 98%;
     --foreground: 0 0% 10%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 10%;
@@ -85,4 +85,21 @@
   .animation-paused {
     animation-play-state: paused;
   }
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 32s linear infinite;
+}
+
+.animate-scroll-left:hover {
+  animation-play-state: paused;
 }

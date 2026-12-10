@@ -9,7 +9,9 @@
 export const company = {
   name: 'NextGen Scholars Academy Private Limited',
   shortName: 'NextGen Scholars',
-  tagline: 'Global Certification Training, On Your Campus',
+  tagline: 'Your Trusted Training & Global Certification Partner',
+  positioning:
+    'We partner with colleges and universities to deliver industry-focused training programs, professional certification pathways, and career-readiness initiatives that prepare students for real-world opportunities.',
   email: 'info@nextgen-scholars.in',
   phone: '+91 94946 70153',
   phoneHref: '+919494670153',
@@ -21,10 +23,69 @@ export const company = {
 // ------------------------------------------------------------------ Stats ---
 
 export const impactStats = [
-  { value: '15+', label: 'Partner\ncolleges' },
-  { value: '5000+', label: 'Students\ntrained' },
-  { value: '2500+', label: 'Global\ncertifications' },
-  { value: '96%', label: 'Certification\nsuccess rate' },
+  { value: '15+', label: 'Partner Colleges' },
+  { value: '5,000+', label: 'Students Trained' },
+  { value: '2,500+', label: 'Global Certified' },
+  { value: '10+', label: 'Industry Programs' },
+];
+
+// ------------------------------------------------------------- Milestone ---
+
+export const milestone = {
+  label: 'A Milestone in Our Startup Journey!',
+  pill: '11 Startups Shortlisted for Seed Funding',
+  intro:
+    'In 2025, NextGen Scholars Academy Private Limited was shortlisted among 11 startups for seed funding through the Atal Incubation Centre (AIC), marking an important milestone in our journey as an emerging EdTech startup.',
+  note: 'Being the only EdTech startup in the shortlisted list makes this recognition particularly special. It reflects our commitment to transforming education through industry-oriented training, global certification opportunities, technology-driven learning and stronger connections between academia and industry.',
+  badge: 'The Only EdTech Startup in the Shortlisted List.',
+};
+
+// ---------------------------------------------------------- Core values ---
+
+export const coreValues = [
+  { name: 'Excellence', desc: 'Delivering quality training and learning experiences.' },
+  { name: 'Innovation', desc: 'Embracing emerging technologies and modern learning approaches.' },
+  { name: 'Integrity', desc: 'Building transparent and trustworthy partnerships.' },
+  { name: 'Collaboration', desc: 'Connecting colleges, students and industry.' },
+  { name: 'Student Success', desc: 'Keeping student growth and career development at the centre of everything we do.' },
+];
+
+// -------------------------------------------------------------- Services ---
+
+export const services = [
+  {
+    num: '01',
+    title: 'Enterprise Technology Training',
+    desc: 'SAP ABAP, FICO, MM, SD and other enterprise technology programs.',
+  },
+  {
+    num: '02',
+    title: 'Cloud & Technology Certifications',
+    desc: 'AWS and other professional certification pathways, with vouchers wherever applicable.',
+  },
+  {
+    num: '03',
+    title: 'Professional Platform Training',
+    desc: 'Salesforce and ServiceNow administration and development programs.',
+  },
+  {
+    num: '04',
+    title: 'Campus Recruitment Training (CRT)',
+    desc: 'Aptitude, reasoning, competitive coding, programming and full-stack development.',
+  },
+  {
+    num: '05',
+    title: 'Industry Expert-Led Training',
+    desc: 'Sessions delivered by experienced professionals from product-based and service-based companies.',
+  },
+];
+
+export const offers = [
+  'Industry-Oriented Training',
+  'Global Certifications',
+  'Hands-on Learning',
+  'Real-Time Industry Experts',
+  'Placement Readiness Support',
 ];
 
 // Signature result
@@ -37,92 +98,97 @@ export const highlight = {
 
 // --------------------------------------------------------------- Programs ---
 
-export type ProgramDomain = 'SAP' | 'Salesforce';
+export type ProgramDomain = 'SAP' | 'AWS' | 'Salesforce' | 'ServiceNow' | 'CRT';
 
 export interface Program {
   slug: string;
   domain: ProgramDomain;
   name: string;
-  tagline: string;
-  duration: string;
-  hours: string;
-  certification: string;
-  /** true = program includes the official global certification exam voucher */
-  includesVoucher: boolean;
 }
 
-export const domains: { id: ProgramDomain; name: string; color: string }[] = [
-  { id: 'SAP', name: 'SAP', color: '#0A6ED1' },
-  { id: 'Salesforce', name: 'Salesforce', color: '#00A1E0' },
+/** Program options for the enquiry form dropdown */
+export const programs: Program[] = [
+  { slug: 'sap-abap-on-hana', domain: 'SAP', name: 'SAP ABAP on HANA' },
+  { slug: 'sap-fico', domain: 'SAP', name: 'SAP FICO' },
+  { slug: 'sap-mm', domain: 'SAP', name: 'SAP MM' },
+  { slug: 'sap-sd', domain: 'SAP', name: 'SAP SD' },
+  { slug: 'sap-successfactors', domain: 'SAP', name: 'SAP SuccessFactors / HR' },
+  { slug: 'aws-cloud-practitioner', domain: 'AWS', name: 'AWS Cloud Practitioner' },
+  { slug: 'aws-solutions-architect', domain: 'AWS', name: 'AWS Solutions Architect' },
+  { slug: 'salesforce-platform-developer', domain: 'Salesforce', name: 'Salesforce Platform Developer' },
+  { slug: 'salesforce-administrator', domain: 'Salesforce', name: 'Salesforce Administration' },
+  { slug: 'servicenow-csa', domain: 'ServiceNow', name: 'ServiceNow CSA' },
+  { slug: 'servicenow-cad', domain: 'ServiceNow', name: 'ServiceNow CAD' },
+  { slug: 'campus-recruitment-training', domain: 'CRT', name: 'Campus Recruitment Training' },
 ];
 
-export const programs: Program[] = [
+// --------------------------------------------------------- Training tracks ---
+
+export interface Track {
+  id: string;
+  title: string;
+  items: string;
+  cta: string;
+  logo?: string;
+  icon?: 'code';
+  border: string;
+  text: string;
+}
+
+export const tracks: Track[] = [
   {
-    slug: 'sap-abap-on-hana',
-    domain: 'SAP',
-    name: 'SAP ABAP on HANA',
-    tagline: 'Core development on SAP’s in-memory platform',
-    duration: '8 weeks',
-    hours: '80 hours',
-    certification: 'SAP Certified Development Associate',
-    includesVoucher: true,
+    id: 'sap',
+    title: 'SAP Technologies',
+    items: 'ABAP | FICO | MM | SD | HR',
+    cta: 'Training + Certification',
+    logo: '/images/brands/sap.svg',
+    border: '#2E9BE6',
+    text: '#1D7FC4',
   },
   {
-    slug: 'sap-fico',
-    domain: 'SAP',
-    name: 'SAP FICO',
-    tagline: 'Financial accounting and controlling on S/4HANA',
-    duration: '8 weeks',
-    hours: '70 hours',
-    certification: 'SAP Certified Associate — Financial Accounting',
-    includesVoucher: true,
+    id: 'aws',
+    title: 'AWS Cloud',
+    items: 'Cloud Practitioner | Solutions Architect',
+    cta: 'Training + Certification',
+    logo: '/images/brands/aws.svg',
+    border: '#F7941E',
+    text: '#E07E06',
   },
   {
-    slug: 'sap-mm',
-    domain: 'SAP',
-    name: 'SAP MM',
-    tagline: 'Materials management and procurement',
-    duration: '6 weeks',
-    hours: '60 hours',
-    certification: 'SAP Certified Associate — Sourcing & Procurement',
-    includesVoucher: true,
+    id: 'salesforce',
+    title: 'Salesforce',
+    items: 'Platform Developer | Administration',
+    cta: 'Training Only',
+    logo: '/images/brands/salesforce.svg',
+    border: '#2E9BE6',
+    text: '#1D7FC4',
   },
   {
-    slug: 'sap-sd',
-    domain: 'SAP',
-    name: 'SAP SD',
-    tagline: 'Sales and distribution processes',
-    duration: '6 weeks',
-    hours: '60 hours',
-    certification: 'SAP Certified Associate — Sales',
-    includesVoucher: true,
+    id: 'servicenow',
+    title: 'ServiceNow',
+    items: 'CSA | CAD | Admin & Developer',
+    cta: 'Training Only',
+    logo: '/images/brands/servicenow.svg',
+    border: '#7CB342',
+    text: '#5C9026',
   },
   {
-    slug: 'salesforce-administrator',
-    domain: 'Salesforce',
-    name: 'Salesforce Administrator',
-    tagline: 'Configure and manage Salesforce orgs — no coding needed',
-    duration: '6 weeks',
-    hours: '60 hours',
-    certification: 'Salesforce Certified Administrator',
-    includesVoucher: true,
-  },
-  {
-    slug: 'salesforce-platform-developer',
-    domain: 'Salesforce',
-    name: 'Salesforce Platform Developer',
-    tagline: 'Apex, Lightning Web Components and platform integration',
-    duration: '8 weeks',
-    hours: '80 hours',
-    certification: 'Salesforce Certified Platform Developer I',
-    includesVoucher: true,
+    id: 'crt',
+    title: 'Campus Recruitment Training (CRT)',
+    items: 'Coding | Aptitude | React.js | Spring Boot | Node.js',
+    cta: 'Placement Readiness',
+    icon: 'code',
+    border: '#9B7ED9',
+    text: '#7E5FC4',
   },
 ];
 
 // Certification brands
 export const certBrands = [
   { name: 'SAP', logo: '/images/brands/sap.svg' },
+  { name: 'AWS', logo: '/images/brands/aws.svg' },
   { name: 'Salesforce', logo: '/images/brands/salesforce.svg' },
+  { name: 'ServiceNow', logo: '/images/brands/servicenow.svg' },
 ];
 
 // --------------------------------------------------------------- Partners ---

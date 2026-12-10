@@ -18,7 +18,7 @@ interface EnquiryFormProps {
 }
 
 const inputClass =
-  'w-full bg-white border border-stone-200 rounded-lg px-4 py-3 text-sm text-[#172B45] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#123B70]/30 focus:border-[#123B70] transition-all';
+  'w-full bg-white border border-stone-200 rounded-lg px-4 py-3 text-sm text-[#172B45] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#13294B]/30 focus:border-[#13294B] transition-all';
 
 const labelClass = 'block text-[10px] font-mono tracking-widest uppercase text-stone-500 mb-2';
 
@@ -75,7 +75,7 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
         animate={{ opacity: 1, scale: 1 }}
         className="bg-white border border-[#E9E4DA] rounded-xl p-10 text-center"
       >
-        <div className="w-14 h-14 rounded-full bg-[#123B70] text-white flex items-center justify-center mx-auto mb-6">
+        <div className="w-14 h-14 rounded-full bg-[#13294B] text-white flex items-center justify-center mx-auto mb-6">
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -84,7 +84,7 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
         <p className="text-sm text-stone-600 max-w-sm mx-auto leading-relaxed mb-6">
           Thank you. Our team will reach out within one working day. For anything urgent,
           write to us at{' '}
-          <a href={`mailto:${company.email}`} className="text-[#123B70] underline underline-offset-4">
+          <a href={`mailto:${company.email}`} className="text-[#13294B] underline underline-offset-4">
             {company.email}
           </a>{' '}
           or message us on WhatsApp.
@@ -227,7 +227,7 @@ const EnquiryForm = ({ variant, defaultProgram }: EnquiryFormProps) => {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3.5 text-[11px] font-bold tracking-widest uppercase font-mono text-[#F2F6FC] bg-[#123B70] rounded-full hover:bg-[#0f3159] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3.5 text-[11px] font-bold tracking-widest uppercase font-mono text-[#F2F6FC] bg-[#13294B] rounded-full hover:bg-[#0f3159] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {submitting
             ? 'Sending…'

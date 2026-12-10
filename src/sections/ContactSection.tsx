@@ -15,19 +15,19 @@ const ContactSection = () => {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[#B08D2E] mb-5"
+            className="flex items-center gap-2.5 text-xs font-semibold text-[#F5820B] mb-5"
           >
-            <span className="w-8 h-px bg-[#B08D2E]" /> Contact
+            <span className="w-7 h-[3px] rounded-full bg-[#F5820B]" />
+            Contact Us
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-normal tracking-tight text-[#14263F] leading-tight mb-6"
+            className="text-2xl sm:text-4xl font-semibold text-[#13294B] tracking-tight leading-tight mb-6"
           >
-            Let's plan your{' '}
-            <span className="font-serif italic text-[#123B70]">next batch</span>
+            Let's Plan Your Next Batch
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -49,24 +49,24 @@ const ContactSection = () => {
           >
             <div>
               <p className="text-[10px] font-mono tracking-widest uppercase text-stone-400 mb-1">Email</p>
-              <a href={`mailto:${company.email}`} className="font-medium text-[#123B70] hover:underline underline-offset-4">
+              <a href={`mailto:${company.email}`} className="font-medium text-[#1D7FC4] hover:underline underline-offset-4">
                 {company.email}
               </a>
             </div>
             <div>
               <p className="text-[10px] font-mono tracking-widest uppercase text-stone-400 mb-1">Phone</p>
-              <a href={`tel:${company.phoneHref}`} className="font-medium text-[#14263F]">{company.phone}</a>
+              <a href={`tel:${company.phoneHref}`} className="font-medium text-[#13294B]">{company.phone}</a>
             </div>
             <div>
               <p className="text-[10px] font-mono tracking-widest uppercase text-stone-400 mb-1">Office</p>
-              <p className="font-medium text-[#14263F]">{company.location}</p>
+              <p className="font-medium text-[#13294B]">{company.location}</p>
             </div>
             <div className="flex gap-3 pt-2">
               <a
                 href={company.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center px-5 py-2.5 text-[11px] font-bold tracking-widest uppercase font-mono text-white bg-[#25D366] rounded-full hover:brightness-95 transition-all"
+                className="inline-flex items-center px-5 py-2.5 text-xs font-semibold text-white bg-[#25D366] rounded-lg hover:brightness-95 transition-all"
               >
                 WhatsApp
               </a>
@@ -74,7 +74,7 @@ const ContactSection = () => {
                 href={company.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center px-5 py-2.5 text-[11px] font-bold tracking-widest uppercase font-mono text-[#14263F] border border-[#E9E4DA] bg-white rounded-full hover:border-[#123B70] hover:text-[#123B70] transition-all"
+                className="inline-flex items-center px-5 py-2.5 text-xs font-semibold text-[#13294B] border border-stone-300 bg-white rounded-lg hover:border-[#13294B] transition-all"
               >
                 LinkedIn
               </a>
@@ -90,12 +90,12 @@ const ContactSection = () => {
           transition={{ delay: 0.15 }}
           className="lg:col-span-3"
         >
-          <div className="inline-flex bg-white border border-[#E9E4DA] rounded-full p-1 mb-6">
+          <div className="inline-flex bg-white border border-stone-200 rounded-full p-1 mb-6">
             {(['college', 'student'] as const).map((a) => (
               <button
                 key={a}
                 onClick={() => setAudience(a)}
-                className={`px-5 sm:px-6 py-2.5 text-[11px] font-mono tracking-widest uppercase rounded-full transition-all ${audience === a ? 'bg-[#123B70] text-white' : 'text-stone-500 hover:text-[#14263F]'
+                className={`px-5 sm:px-6 py-2.5 text-xs font-semibold rounded-full transition-all ${audience === a ? 'bg-[#13294B] text-white' : 'text-stone-500 hover:text-[#13294B]'
                   }`}
               >
                 {a === 'college' ? 'I am a College' : 'I am a Student'}
