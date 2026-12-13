@@ -62,7 +62,7 @@ const Navbar = () => {
         : 'bg-white'
         }`}>
         <nav className="px-4 sm:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-[74px]">
+          <div className="flex items-center justify-between h-[68px] sm:h-[80px]">
             <Link to="/" className="flex-shrink-0">
               <Logo size="large" />
             </Link>
