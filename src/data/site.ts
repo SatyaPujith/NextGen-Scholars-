@@ -207,6 +207,63 @@ export const partnerColleges = [
 
 // ----------------------------------------------------------- Testimonials ---
 
+export interface StudentTestimonial {
+  name: string;
+  college: string;
+  collegeLogo: string;
+  program: string;
+  avatar: string;
+  quote: string;
+}
+
+export const studentTestimonials: StudentTestimonial[] = [
+  {
+    name: 'Satya Pujith',
+    college: 'IARE — Institute of Aeronautical Engineering',
+    collegeLogo: '/images/partners/iare-small.png',
+    program: 'Salesforce Platform Developer',
+    avatar: '/images/testimonials/satya-pujith.jpg',
+    quote:
+      'The hands-on Salesforce labs and daily mock assessments made complex Apex and Lightning concepts click right away. Earning my global certification on campus gave me real confidence going into placement drives.',
+  },
+  {
+    name: 'Karthik',
+    college: "Vignan's Foundation for Science, Technology & Research",
+    collegeLogo: '/images/partners/vignan.svg',
+    program: 'SAP FICO',
+    avatar: '/images/testimonials/karthik.jpg',
+    quote:
+      'Instead of dry slides, our trainers walked us through live SAP ERP configurations and real business workflows. Clearing my global SAP certification alongside the regular semester felt smooth with their guidance.',
+  },
+  {
+    name: 'Sai Kiran',
+    college: 'IARE — Institute of Aeronautical Engineering',
+    collegeLogo: '/images/partners/iare-small.png',
+    program: 'Salesforce Administration',
+    avatar: '/images/testimonials/sai-kiran.jpg',
+    quote:
+      'From data modeling and security rules to building automated Flows, every Salesforce session felt like real CRM consulting work. The trainers broke down concepts clearly and helped us bridge classroom learning with industry expectations.',
+  },
+  {
+    name: 'Pranav Reddy',
+    college: 'BVRIT — B.V. Raju Institute of Technology',
+    collegeLogo: '/images/partners/bvrit.webp',
+    program: 'SAP ABAP on HANA',
+    avatar: '/images/testimonials/pranav.jpg',
+    quote:
+      'From ABAP fundamentals to real-time SAP HANA development labs, the structured pace kept our entire batch engaged. The mentorship and certification readiness sessions were genuinely game-changing.',
+  },
+  {
+    name: 'Rahul Verma',
+    college: 'CMR Engineering College',
+    collegeLogo: '/images/partners/cmr-dark.png',
+    program: 'SAP ABAP on HANA',
+    avatar: '/images/testimonials/rahul.jpg',
+    quote:
+      'Every session felt like working on an actual enterprise SAP project. The industry experts explained ABAP on HANA workflows with practical exercises, giving me strong technical clarity for interviews.',
+  },
+];
+
 export const testimonials = [
   {
     quote: 'The Salesforce program delivered on our campus was structured, disciplined and outcome-driven. 147 of our 150 students walked away with a global certification.',

@@ -9,48 +9,18 @@ const MilestoneSection = () => {
       <div className="absolute bottom-0 left-0 w-40 h-24 bg-[#13294B]" style={{ clipPath: 'polygon(0 0, 100% 0, 70% 100%, 0 100%)' }} />
 
       <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14 items-center">
-        {/* Award trophy — glass plaque + gold base + laurels (recreated as UI, not an image) */}
+        {/* Award trophy */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex justify-center"
         >
-          <div className="relative flex items-end">
-            {/* Left laurel */}
-            <svg className="w-8 h-28 sm:w-10 sm:h-36 text-[#D9A521] mr-2 mb-3" fill="currentColor" viewBox="0 0 24 96">
-              <path d="M14 4C8 14 4 28 4 48s4 34 10 44c1 1 2.6.6 2.4-.8C14 82 12 66 12 48s2-34 4.4-43.2C16.6 3.4 15 3 14 4z" />
-              <ellipse cx="9" cy="20" rx="5" ry="2.4" transform="rotate(-30 9 20)" />
-              <ellipse cx="6" cy="38" rx="5" ry="2.4" transform="rotate(-45 6 38)" />
-              <ellipse cx="6" cy="58" rx="5" ry="2.4" transform="rotate(-60 6 58)" />
-              <ellipse cx="9" cy="76" rx="5" ry="2.4" transform="rotate(-75 9 76)" />
-            </svg>
-
-            <div className="text-center">
-              {/* Glass plaque */}
-              <div
-                className="relative bg-gradient-to-b from-white via-white to-[#EAF3FC] border border-stone-200 px-8 sm:px-10 pt-8 pb-6 shadow-[0_24px_50px_-20px_rgba(19,41,75,0.35)]"
-                style={{ clipPath: 'polygon(50% 0, 93% 14%, 88% 100%, 12% 100%, 7% 14%)' }}
-              >
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-transparent via-[#F5C84C] to-transparent" />
-                <img src="/images/nextgen-logo.png" alt="NextGen Scholars Academy" className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-contain mx-auto mb-3" />
-                <p className="text-sm font-semibold text-[#13294B]">NextGen Scholars</p>
-                <p className="text-[10px] text-stone-500">Academy Private Limited</p>
-              </div>
-              {/* Gold base */}
-              <div className="mx-auto w-44 sm:w-52 h-4 rounded-b-xl bg-gradient-to-b from-[#F5C84C] to-[#C9930A] shadow-md" />
-              <div className="mx-auto w-56 sm:w-64 h-2.5 rounded-full bg-gradient-to-b from-[#F5C84C] to-[#B8860B] mt-1" />
-            </div>
-
-            {/* Right laurel */}
-            <svg className="w-8 h-28 sm:w-10 sm:h-36 text-[#D9A521] ml-2 mb-3 -scale-x-100" fill="currentColor" viewBox="0 0 24 96">
-              <path d="M14 4C8 14 4 28 4 48s4 34 10 44c1 1 2.6.6 2.4-.8C14 82 12 66 12 48s2-34 4.4-43.2C16.6 3.4 15 3 14 4z" />
-              <ellipse cx="9" cy="20" rx="5" ry="2.4" transform="rotate(-30 9 20)" />
-              <ellipse cx="6" cy="38" rx="5" ry="2.4" transform="rotate(-45 6 38)" />
-              <ellipse cx="6" cy="58" rx="5" ry="2.4" transform="rotate(-60 6 58)" />
-              <ellipse cx="9" cy="76" rx="5" ry="2.4" transform="rotate(-75 9 76)" />
-            </svg>
-          </div>
+          <img
+            src="/images/seed-funding-trophy.png"
+            alt="NextGen Scholars Seed Funding Award Trophy"
+            className="w-64 sm:w-72 lg:w-80 h-auto object-contain select-none"
+          />
         </motion.div>
 
         {/* Content */}

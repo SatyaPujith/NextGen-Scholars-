@@ -7,6 +7,7 @@ import TrackCards from '../components/TrackCards';
 import HeroSection from '../sections/HeroSection';
 import TrustedSection from '../sections/TrustedSection';
 import MilestoneSection from '../sections/MilestoneSection';
+import TestimonialsSection from '../sections/TestimonialsSection';
 
 const HomePage = () => {
   return (
@@ -93,6 +94,8 @@ const HomePage = () => {
         </section>
 
         {/* CTA strip */}
+        <TestimonialsSection />
+
         <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#13294B]">
           <div className="max-w-3xl mx-auto text-center">
             <motion.h2

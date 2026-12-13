@@ -79,7 +79,7 @@ const AboutPage = () => {
             className="relative"
           >
             <div className="rounded-3xl overflow-hidden border-[3px] border-[#1D7FC4]/60 shadow-[0_24px_60px_-24px_rgba(19,41,75,0.35)]">
-              <img src="/images/about-office.jpg" alt="NextGen Scholars office" className="w-full h-72 sm:h-96 object-cover" />
+              <img src="/images/nextgen.png" alt="NextGen Scholars Academy Private Limited" className="w-full aspect-video object-cover" />
             </div>
             <div className="absolute bottom-4 left-4 flex items-center gap-1.5 bg-white rounded-full px-3.5 py-1.5 shadow-md">
               <svg className="w-3.5 h-3.5 text-[#F5820B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>

@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PartnerMarquee from '../components/PartnerMarquee';
 import ResultsSection from '../sections/ResultsSection';
+import TestimonialsSection from '../sections/TestimonialsSection';
 import { partnerColleges, testimonials } from '../data/site';
 
 const PartnerCollegesPage = () => {
@@ -153,6 +154,8 @@ const PartnerCollegesPage = () => {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection />
 
       <Footer />
     </div>
